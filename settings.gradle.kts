@@ -24,4 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "MatuleNetwork"
 include(":app")
- 
+include(":network")
