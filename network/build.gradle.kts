@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.serialization)
+    id("maven-publish")
 }
 
 android {
@@ -18,7 +19,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
+    }
 }
 
 dependencies {
@@ -37,4 +42,17 @@ dependencies {
 
     // api, потому что наши модели помечены @Serializable и приложение видит их напрямую
     api(libs.kotlinx.serialization.json)
+}
+publishing {
+    publications {
+        register<MavenPublication>("release") {
+            groupId = "com.example.matule"
+            artifactId = "network"
+            version = "1.0.0"
+
+            afterEvaluate {
+                from(components["release"])
+            }
+        }
+    }
 }
