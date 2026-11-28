@@ -10,7 +10,8 @@ import kotlinx.serialization.Serializable
  * @property collectionName Название коллекции.
  * @property created Дата создания, например `2026-11-26 10:00:00.000Z`.
  * @property updated Дата последнего изменения.
- * @property email Электронная почта.
+ * @property email Электронная почта. Сервер скрывает её (поле будет пустым), если у пользователя
+ * `emailVisibility = false` и запрос выполнен не от его имени, например сразу после регистрации.
  * @property emailVisibility Видна ли почта другим пользователям.
  * @property verified Подтверждена ли почта.
  * @property firstName Имя.
@@ -26,7 +27,7 @@ data class User(
     val collectionName: String = "",
     val created: String = "",
     val updated: String = "",
-    val email: String,
+    val email: String = "",
     val emailVisibility: Boolean = false,
     val verified: Boolean = false,
     val firstName: String,

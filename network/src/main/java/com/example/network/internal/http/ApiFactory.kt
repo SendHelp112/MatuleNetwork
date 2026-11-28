@@ -28,7 +28,7 @@ internal fun createMatuleApi(
     isDebug: Boolean
 ): MatuleApi {
     val client = OkHttpClient.Builder()
-        .connectTimeout(10, TimeUnit.SECONDS)
+        .connectTimeout(30, TimeUnit.SECONDS)
         .readTimeout(20, TimeUnit.SECONDS)
         .writeTimeout(30, TimeUnit.SECONDS) // запас для загрузки фото
         .addInterceptor(AuthInterceptor(tokenProvider))
